@@ -2,7 +2,7 @@ package finki.diplomska.BankingSystem.model;
 
 import finki.diplomska.BankingSystem.model.enums.TransactionStatus;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
@@ -10,7 +10,10 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "purchases")
 public class Purchase {
     @Id

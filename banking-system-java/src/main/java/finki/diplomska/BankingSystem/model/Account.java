@@ -3,14 +3,18 @@ package finki.diplomska.BankingSystem.model;
 import finki.diplomska.BankingSystem.model.enums.AccountStatus;
 import finki.diplomska.BankingSystem.model.enums.AccountType;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
 @Entity
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "accounts")
 public class Account {
     @Id
@@ -29,14 +33,14 @@ public class Account {
     private AccountType accountType;
 
     @Column(nullable = false)
-    private BigDecimal balance;
+    private BigDecimal balance = BigDecimal.ZERO;
 
     @Column(nullable = false, length = 3)
-    private String currency;
+    private String currency = "MKD";
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private AccountStatus status;
+    private AccountStatus status = AccountStatus.ACTIVE;
 
     @Version
     private Long version;
@@ -44,4 +48,7 @@ public class Account {
     @CreationTimestamp
     @Column(updatable = false)
     private Instant createdAt;
+
+    @UpdateTimestamp
+    private Instant updatedAt;
 }

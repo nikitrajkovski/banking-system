@@ -2,7 +2,7 @@ package finki.diplomska.BankingSystem.model;
 
 import finki.diplomska.BankingSystem.model.enums.FraudDecision;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
@@ -11,7 +11,10 @@ import java.time.Instant;
 import static jakarta.persistence.GenerationType.*;
 
 @Entity
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "fraud_checks")
 public class FraudCheck {
     @Id

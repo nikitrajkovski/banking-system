@@ -1,7 +1,7 @@
 package finki.diplomska.BankingSystem.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -10,7 +10,10 @@ import java.time.Instant;
 import java.util.Map;
 
 @Entity
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "audit_logs")
 public class AuditLog {
     @Id

@@ -4,7 +4,7 @@ import finki.diplomska.BankingSystem.model.enums.TransactionDirection;
 import finki.diplomska.BankingSystem.model.enums.TransactionStatus;
 import finki.diplomska.BankingSystem.model.enums.TransactionType;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
@@ -12,7 +12,10 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "transactions")
 public class Transaction {
     @Id
