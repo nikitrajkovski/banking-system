@@ -20,7 +20,7 @@ public class AuditLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column
     private Long userId;
 
     @Column(nullable = false)
@@ -29,7 +29,7 @@ public class AuditLog {
     @Column(nullable = false)
     private String entityType;
 
-    @Column(nullable = false)
+    @Column
     private Long entityId;
 
     @JdbcTypeCode(SqlTypes.JSON)
