@@ -3,6 +3,7 @@ package finki.diplomska.BankingSystem.controller;
 import finki.diplomska.BankingSystem.model.User;
 import finki.diplomska.BankingSystem.model.dto.LoginRequest;
 import finki.diplomska.BankingSystem.model.dto.RegisterRequest;
+import finki.diplomska.BankingSystem.model.dto.UserResponse;
 import finki.diplomska.BankingSystem.service.AuthService;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -31,7 +32,15 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<@NonNull User> getCurrentUser(@AuthenticationPrincipal User currentUser) {
-        return ResponseEntity.ok(currentUser);
+    public ResponseEntity<UserResponse> getCurrentUser(@AuthenticationPrincipal User currentUser) {
+        UserResponse response = new UserResponse(
+                currentUser.getId(),
+                currentUser.getFirstName(),
+                currentUser.getLastName(),
+                currentUser.getEmail(),
+                currentUser.getRole(),
+                currentUser.getStatus()
+        );
+        return ResponseEntity.ok(response);
     }
 }

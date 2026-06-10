@@ -3,6 +3,7 @@ package finki.diplomska.BankingSystem.service;
 import finki.diplomska.BankingSystem.model.User;
 import finki.diplomska.BankingSystem.model.enums.Role;
 import finki.diplomska.BankingSystem.model.enums.UserStatus;
+import finki.diplomska.BankingSystem.model.exceptions.ForbiddenException;
 import finki.diplomska.BankingSystem.repository.UserRepository;
 import finki.diplomska.BankingSystem.security.JwtService;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +36,10 @@ public class AuthService {
     public String login(String email, String password) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
         User user = userRepository.findByEmail(email).orElseThrow();
+
+        if (user.getStatus() == UserStatus.BLOCKED) {
+            throw new ForbiddenException("User is blocked");
+        }
         return jwtService.generateToken(user);
     }
 }
