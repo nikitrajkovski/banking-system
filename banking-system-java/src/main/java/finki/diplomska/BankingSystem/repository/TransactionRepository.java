@@ -15,6 +15,8 @@ public interface TransactionRepository extends JpaRepository<@NonNull Transactio
 
     Page<Transaction> findByAccountIdOrderByCreatedAtDesc(Long accountId, Pageable pageable);
 
+    Page<Transaction> findByAccountUserIdOrderByCreatedAtDesc(Long userId, Pageable pageable);
+
     Page<Transaction> findByAccountIdAndCreatedAtAfterOrderByCreatedAtDesc(
             Long accountId,
             Instant createdAt,
