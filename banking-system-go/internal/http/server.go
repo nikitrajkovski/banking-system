@@ -46,4 +46,8 @@ func (s *Server) registerRoutes() {
 	protected.GET("/auth/me", s.me)
 	protected.GET("/users/:id", s.getUserProfile)
 	protected.PATCH("/users/:id/status", requireAdmin(), s.updateUserStatus)
+	protected.POST("/accounts", s.openAccount)
+	protected.GET("/accounts/:id", s.getAccount)
+	protected.GET("/accounts/:id/balance", s.getAccountBalance)
+	protected.GET("/accounts/:id/statement", s.getAccountStatement)
 }
