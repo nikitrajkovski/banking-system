@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: banking-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - banking-postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/01-init-databases.sql:/docker-entrypoint-initdb.d/01-init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  java-app:
+    build:
+      context: ./banking-system-java
+    container_name: banking-java
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banking-system-java
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      FRAUD_THRESHOLD: "10000"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  go-app:
+    build:
+      context: ./banking-system-go
+    container_name: banking-go
+    environment:
+      PORT: "8081"
+      DATABASE_DSN: host=postgres user=postgres password=postgres dbname=banking-system-go port=5432 sslmode=disable TimeZone=Europe/Skopje
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      FRAUD_THRESHOLD: "10000"
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  banking-postgres-data:
