@@ -58,4 +58,9 @@ func (s *Server) registerRoutes() {
 	protected.GET("/merchants", s.listMerchants)
 	protected.POST("/merchants", requireAdmin(), s.createMerchant)
 	protected.POST("/purchases", s.purchase)
+	protected.GET("/fraud-checks", requireAdmin(), s.listFraudChecks)
+	protected.GET("/audit-logs", requireAdmin(), s.listAuditLogs)
+	protected.PATCH("/admin/accounts/:id/freeze", requireAdmin(), s.freezeAccount)
+	protected.PATCH("/admin/accounts/:id/activate", requireAdmin(), s.activateAccount)
+	protected.GET("/admin/stats", requireAdmin(), s.getAdminStats)
 }
