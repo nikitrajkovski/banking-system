@@ -4,6 +4,7 @@ import (
 	"banking-system-go/internal/config"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"gorm.io/gorm"
 )
 
@@ -14,11 +15,13 @@ type Server struct {
 }
 
 func NewServer(cfg config.Config, db *gorm.DB) *Server {
+	registerMetrics()
 	server := &Server{
 		config: cfg,
 		db:     db,
 		router: gin.Default(),
 	}
+	server.router.Use(metricsMiddleware())
 	server.registerRoutes()
 	return server
 }
@@ -35,6 +38,7 @@ func (s *Server) registerRoutes() {
 	s.router.GET("/health", func(ctx *gin.Context) {
 		ctx.JSON(200, gin.H{"status": "UP"})
 	})
+	s.router.GET("/metrics", gin.WrapH(promhttp.Handler()))
 
 	api := s.router.Group("/api/v1")
 	auth := api.Group("/auth")

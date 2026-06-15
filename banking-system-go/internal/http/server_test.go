@@ -172,6 +172,15 @@ func TestAuthenticationAndAuthorization(t *testing.T) {
 	customerToken := app.login("customer@example.com")
 	adminToken := app.login("admin@example.com")
 
+	health := app.request(http.MethodGet, "/health", "", nil)
+	assertStatus(t, http.StatusOK, health)
+
+	metrics := app.request(http.MethodGet, "/metrics", "", nil)
+	assertStatus(t, http.StatusOK, metrics)
+	if !strings.Contains(metrics.Body.String(), "banking_go_http_requests_total") {
+		t.Fatalf("expected banking metrics in /metrics response, got %q", metrics.Body.String())
+	}
+
 	missingToken := app.request(http.MethodGet, "/api/v1/auth/me", "", nil)
 	assertStatus(t, http.StatusUnauthorized, missingToken)
 

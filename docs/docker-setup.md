@@ -5,6 +5,7 @@ This setup runs both implementations against the same PostgreSQL container with 
 - Java API: `http://localhost:8080`
 - Go API: `http://localhost:8081`
 - PostgreSQL: `localhost:5433` by default
+- Prometheus: `http://localhost:9090`
 - Java database: `banking-system-java`
 - Go database: `banking-system-go`
 
