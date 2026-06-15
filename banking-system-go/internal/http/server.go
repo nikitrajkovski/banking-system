@@ -35,4 +35,15 @@ func (s *Server) registerRoutes() {
 	s.router.GET("/health", func(ctx *gin.Context) {
 		ctx.JSON(200, gin.H{"status": "UP"})
 	})
+
+	api := s.router.Group("/api/v1")
+	auth := api.Group("/auth")
+	auth.POST("/register", s.register)
+	auth.POST("/login", s.login)
+
+	protected := api.Group("")
+	protected.Use(s.authMiddleware())
+	protected.GET("/auth/me", s.me)
+	protected.GET("/users/:id", s.getUserProfile)
+	protected.PATCH("/users/:id/status", requireAdmin(), s.updateUserStatus)
 }
