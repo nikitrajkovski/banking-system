@@ -50,4 +50,8 @@ func (s *Server) registerRoutes() {
 	protected.GET("/accounts/:id", s.getAccount)
 	protected.GET("/accounts/:id/balance", s.getAccountBalance)
 	protected.GET("/accounts/:id/statement", s.getAccountStatement)
+	protected.POST("/transactions/deposit", s.deposit)
+	protected.POST("/transactions/withdraw", s.withdraw)
+	protected.GET("/transactions/:id", s.getTransaction)
+	protected.GET("/transactions", s.listTransactions)
 }
