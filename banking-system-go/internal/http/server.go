@@ -55,4 +55,7 @@ func (s *Server) registerRoutes() {
 	protected.GET("/transactions/:id", s.getTransaction)
 	protected.GET("/transactions", s.listTransactions)
 	protected.POST("/transfers", s.transfer)
+	protected.GET("/merchants", s.listMerchants)
+	protected.POST("/merchants", requireAdmin(), s.createMerchant)
+	protected.POST("/purchases", s.purchase)
 }
