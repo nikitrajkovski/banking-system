@@ -54,4 +54,5 @@ func (s *Server) registerRoutes() {
 	protected.POST("/transactions/withdraw", s.withdraw)
 	protected.GET("/transactions/:id", s.getTransaction)
 	protected.GET("/transactions", s.listTransactions)
+	protected.POST("/transfers", s.transfer)
 }
