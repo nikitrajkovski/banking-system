@@ -81,6 +81,12 @@ For the mixed `normal-day` scenario, tune each traffic class separately:
 
 The wrapper exports JSON summaries under `load-test-results/k6`, which is intentionally ignored by Git.
 
+For repeatable thesis runs that also seed data and capture Prometheus snapshots, use:
+
+```powershell
+.\scripts\run-performance-experiment.ps1
+```
+
 For fair comparison:
 
 1. Reset and seed both databases before a test run.

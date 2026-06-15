@@ -46,3 +46,9 @@ histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[1m]))
 ```
 
 Use these together with the k6 JSON summaries to compare throughput, latency, and error rate.
+
+For a complete run that captures metrics before and after k6 traffic, use:
+
+```powershell
+.\scripts\run-performance-experiment.ps1
+```
