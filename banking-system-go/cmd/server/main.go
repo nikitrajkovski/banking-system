@@ -11,7 +11,7 @@ import (
 func main() {
 	cfg := config.Load()
 
-	db, err := database.Connect(cfg.DatabaseDSN)
+	db, err := database.Connect(cfg.DatabaseDSN, cfg.AutoMigrate)
 	if err != nil {
 		log.Fatalf("connect database: %v", err)
 	}
