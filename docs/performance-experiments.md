@@ -21,6 +21,21 @@ The output directory contains:
 - `metrics-before.json`: Prometheus query snapshot before k6
 - `metrics-after.json`: Prometheus query snapshot after k6
 
+Export thesis-ready tables after an experiment:
+
+```powershell
+.\scripts\export-experiment-results.ps1 -ExperimentPath .\load-test-results\experiments\<experiment-id>
+```
+
+If you omit `-ExperimentPath`, the exporter uses the newest experiment folder with an `experiment-summary.json`.
+
+The exporter writes:
+
+- `results-summary.md`: Markdown tables for notes or thesis drafts
+- `k6-summary.csv`: per-target, per-scenario k6 throughput, latency, failures, and checks
+- `java-go-comparison.csv`: Java vs Go p95 latency and request-rate ratios when both targets exist
+- `metrics-summary.csv`: Prometheus before/after/delta values
+
 If Docker is not already running:
 
 ```powershell
